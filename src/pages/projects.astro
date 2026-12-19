@@ -1,0 +1,37 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { PROJECTS } from '../data/projects';
+---
+
+<MainLayout
+  title="Projects"
+  description="Technical projects and research initiatives from ASHQUANTIX, including ResAlloc, CipherDeepSense, Multi-Agent Productivity Assistant, EnergyBae, and Data Analytics & BI work."
+>
+  <PageHeader
+    eyebrow="Projects"
+    title="Technical Projects & Engineering Initiatives"
+    description="Applied software, AI, and analytical projects spanning workforce coordination, time-series research, multi-agent productivity workflows, and business intelligence."
+  />
+
+  <section class="section-pad bg-white">
+    <div class="container-page">
+      <div class="rounded-xl bg-surface-alt border border-slate-200 p-5 mb-10 text-sm text-ink-muted leading-relaxed">
+        <strong class="text-ink">Transparency Note:</strong> Project summaries below describe technical focus areas and architectures without fabricated performance metrics, customer claims, or unverified links. Public repository and demo links are displayed only where verified.
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+        {PROJECTS.map((project) => (
+          <ProjectCard project={project} detailed={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA
+    heading="Want to Discuss Similar Technical Work?"
+    description="Get in touch to talk about custom AI pipelines, web software, workflow automation, or data analytics for your organisation."
+  />
+</MainLayout>

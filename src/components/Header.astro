@@ -1,0 +1,104 @@
+---
+import { PRIMARY_NAV, HEADER_CTA } from '../data/navigation';
+import { SITE_CONFIG, withBase } from '../data/site';
+import Navbar from './Navbar.astro';
+
+const currentPath = Astro.url.pathname;
+
+function isActive(targetHref: string): boolean {
+  const fullTarget = withBase(targetHref);
+  if (targetHref === '/') {
+    return currentPath === fullTarget || currentPath === fullTarget.replace(/\/$/, '');
+  }
+  return currentPath.startsWith(fullTarget);
+}
+---
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <div class="container-page">
+    <div class="flex items-center justify-between h-18">
+      <a
+        href={withBase('/')}
+        class="flex items-center gap-3 group focus-visible:outline-offset-4"
+        aria-label={`${SITE_CONFIG.brandName} — ${SITE_CONFIG.descriptor} Home`}
+      >
+        {SITE_CONFIG.logoPath ? (
+          <img
+            src={withBase(SITE_CONFIG.logoPath)}
+            alt={`${SITE_CONFIG.brandName} Logo`}
+            class="h-9 w-auto"
+          />
+        ) : (
+          <div class="flex flex-col leading-none">
+            <span class="text-lg sm:text-xl font-bold tracking-tight text-navy group-hover:text-brand-blue transition-colors">
+              {SITE_CONFIG.brandName}
+            </span>
+            <span class="text-[11px] font-medium tracking-wide text-ink-muted mt-0.5">
+              {SITE_CONFIG.descriptor}
+            </span>
+          </div>
+        )}
+      </a>
+
+      <Navbar />
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav-drawer"
+    class="hidden xl:hidden border-t border-slate-200 bg-white"
+  >
+    <nav aria-label="Mobile Navigation" class="container-page py-4 flex flex-col gap-1">
+      {PRIMARY_NAV.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <a
+            href={withBase(item.href)}
+            aria-current={active ? 'page' : undefined}
+            class={`px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
+              active
+                ? 'text-brand-blue bg-blue-50'
+                : 'text-slate-700 hover:text-ink hover:bg-slate-50'
+            }`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <div class="pt-3 mt-2 border-t border-slate-100">
+        <a
+          href={withBase(HEADER_CTA.href)}
+          class="btn-primary w-full text-center text-sm"
+        >
+          {HEADER_CTA.label}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const openIcon = document.getElementById('icon-menu-open');
+  const closeIcon = document.getElementById('icon-menu-close');
+
+  function setMenuState(isOpen: boolean) {
+    if (!toggleBtn || !drawer || !openIcon || !closeIcon) return;
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    drawer.classList.toggle('hidden', !isOpen);
+    openIcon.classList.toggle('hidden', isOpen);
+    closeIcon.classList.toggle('hidden', !isOpen);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuState(!isExpanded);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setMenuState(false);
+    }
+  });
+</script>

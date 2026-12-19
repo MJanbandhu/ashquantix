@@ -1,0 +1,238 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import {
+  CORE_VALUES,
+  ENGINEERING_PRINCIPLES,
+  FOUNDER_PROFILE,
+  SITE_CONFIG,
+  withBase,
+} from '../data/site';
+---
+
+<MainLayout
+  title="About"
+  description="Learn about ASHQUANTIX – Technologies & Consulting, our vision, mission, core values, engineering principles, and founder Mohit Ashok Janbandhu."
+>
+  <PageHeader
+    eyebrow="About Us"
+    title="Engineering Intelligence. Empowering Innovation."
+    description={`${SITE_CONFIG.shortDescription} ${SITE_CONFIG.extendedDescription}`}
+  />
+
+  <!-- Vision & Mission -->
+  <section class="section-pad bg-white border-b border-slate-200">
+    <div class="container-page">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-xl bg-surface-alt border border-slate-200 p-7 sm:p-8">
+          <p class="text-xs font-semibold uppercase tracking-widest text-brand-blue">
+            Our Vision
+          </p>
+          <h2 class="mt-2 text-xl font-bold text-ink">Long-Term Direction</h2>
+          <p class="mt-3 text-base text-ink-muted leading-relaxed">
+            {SITE_CONFIG.vision}
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-surface-alt border border-slate-200 p-7 sm:p-8">
+          <p class="text-xs font-semibold uppercase tracking-widest text-brand-blue">
+            Our Mission
+          </p>
+          <h2 class="mt-2 text-xl font-bold text-ink">How We Deliver Value</h2>
+          <p class="mt-3 text-base text-ink-muted leading-relaxed">
+            {SITE_CONFIG.mission}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="section-pad bg-surface-alt border-b border-slate-200">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Core Values"
+        title="Principles That Shape Our Work"
+        subtitle="Eight foundational values guiding how we approach engineering, client collaboration, and responsible AI."
+      />
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {CORE_VALUES.map((value) => (
+          <article class="card-enterprise p-6">
+            <h3 class="text-base font-bold text-ink">{value.title}</h3>
+            <p class="mt-2 text-sm text-ink-muted leading-relaxed">
+              {value.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology Approach -->
+  <section class="section-pad bg-white border-b border-slate-200">
+    <div class="container-page">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5">
+          <SectionHeading
+            eyebrow="Technology Approach"
+            title="Pragmatic Architecture Over Hype"
+            subtitle="Every engagement begins with the operational problem, data reality, and maintainability requirements—before selecting models, frameworks, or infrastructure."
+          />
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="rounded-xl border border-slate-200 p-5 bg-surface-alt">
+            <h3 class="text-sm font-bold text-ink">Problem-First Discovery</h3>
+            <p class="mt-2 text-sm text-ink-muted leading-relaxed">
+              Clarifying workflow bottlenecks, success criteria, and data quality early to avoid building unnecessary complexity.
+            </p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-5 bg-surface-alt">
+            <h3 class="text-sm font-bold text-ink">Modular &amp; API-First Systems</h3>
+            <p class="mt-2 text-sm text-ink-muted leading-relaxed">
+              Designing clean boundaries between data pipelines, AI components, REST APIs, and user interfaces.
+            </p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-5 bg-surface-alt">
+            <h3 class="text-sm font-bold text-ink">Grounded &amp; Responsible AI</h3>
+            <p class="mt-2 text-sm text-ink-muted leading-relaxed">
+              Treating evaluation, source grounding, privacy boundaries, and human oversight as essential components of AI systems.
+            </p>
+          </div>
+          <div class="rounded-xl border border-slate-200 p-5 bg-surface-alt">
+            <h3 class="text-sm font-bold text-ink">Maintainable Handover</h3>
+            <p class="mt-2 text-sm text-ink-muted leading-relaxed">
+              Prioritising readable code, version control, documentation, and repeatable deployments for long-term reliability.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering Principles -->
+  <section id="engineering-principles" class="section-pad bg-surface-alt border-b border-slate-200 scroll-mt-20">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Engineering Practices"
+        title="Ten Engineering Principles"
+        subtitle="Development principles and engineering practices that guide our software architecture and delivery standards. Application of specific practices depends on project scope and system requirements."
+      />
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+        {ENGINEERING_PRINCIPLES.map((principle) => (
+          <div class="rounded-xl bg-white border border-slate-200 p-5 flex items-start gap-4">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 text-xs font-bold text-brand-blue shrink-0">
+              {principle.number}
+            </span>
+            <div>
+              <h3 class="text-base font-bold text-ink">{principle.title}</h3>
+              <p class="mt-1 text-sm text-ink-muted leading-relaxed">
+                {principle.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder Profile -->
+  <section id="founder" class="section-pad bg-white scroll-mt-20">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Leadership"
+        title="Founder Profile"
+      />
+
+      <div class="mt-8 rounded-2xl border border-slate-200 bg-surface-alt p-6 sm:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4 space-y-4">
+            {SITE_CONFIG.founderPhotoPath ? (
+              <img
+                src={withBase(SITE_CONFIG.founderPhotoPath)}
+                alt={FOUNDER_PROFILE.name}
+                loading="lazy"
+                class="w-40 h-40 rounded-xl object-cover border border-slate-200"
+              />
+            ) : (
+              <div
+                class="w-32 h-32 rounded-xl bg-navy text-white flex flex-col items-center justify-center border border-slate-700"
+                aria-label="Founder profile placeholder"
+              >
+                <span class="text-3xl font-bold tracking-tight">MAJ</span>
+                <span class="text-[10px] uppercase tracking-widest text-brand-cyan mt-1">
+                  Founder
+                </span>
+              </div>
+            )}
+
+            <div>
+              <h3 class="text-2xl font-bold text-ink">{FOUNDER_PROFILE.name}</h3>
+              <p class="text-sm font-medium text-brand-blue mt-0.5">
+                {FOUNDER_PROFILE.role} &mdash; {SITE_CONFIG.brandName}
+              </p>
+            </div>
+
+            <a
+              href={FOUNDER_PROFILE.linkedInUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline-light text-sm"
+            >
+              <ServiceIcon name="linkedin" class="w-4 h-4 text-brand-blue" />
+              <span>LinkedIn Profile</span>
+            </a>
+          </div>
+
+          <div class="lg:col-span-8 space-y-5">
+            <p class="text-base text-ink leading-relaxed">
+              {FOUNDER_PROFILE.shortBio}
+            </p>
+
+            <div>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+                Academic &amp; Professional Credentials
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {FOUNDER_PROFILE.credentials.map((credential) => (
+                  <div class="rounded-lg bg-white border border-slate-200 px-4 py-3 text-sm font-semibold text-ink">
+                    {credential}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+                Focus &amp; Technical Experience
+              </h4>
+              <ul class="space-y-2">
+                {FOUNDER_PROFILE.backgroundPoints.map((point) => (
+                  <li class="flex items-start gap-2.5 text-sm text-ink-muted">
+                    <ServiceIcon name="check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              {FOUNDER_PROFILE.technicalFocus.map((skill) => (
+                <span class="px-3 py-1 rounded-md text-xs font-medium bg-white text-slate-700 border border-slate-200">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</MainLayout>

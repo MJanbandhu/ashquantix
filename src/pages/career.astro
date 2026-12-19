@@ -1,0 +1,140 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import { ENGINEERING_PRINCIPLES, SITE_CONFIG, withBase } from '../data/site';
+
+const focusDomains = [
+  {
+    title: 'Applied AI & Machine Learning',
+    description:
+      'Python, statistical modelling, time-series analysis, Retrieval-Augmented Generation (RAG), and multi-agent workflows.',
+  },
+  {
+    title: 'Backend & API Engineering',
+    description:
+      'REST API design, FastAPI services, structured database integration, authentication, and clean modular codebases.',
+  },
+  {
+    title: 'Frontend & Web Engineering',
+    description:
+      'Accessible semantic HTML, TypeScript, responsive layouts, and maintainable component architectures.',
+  },
+  {
+    title: 'Data Analytics & Automation',
+    description:
+      'SQL, exploratory data analysis, Power BI reporting, document parsing, and repeatable workflow automation.',
+  },
+];
+---
+
+<MainLayout
+  title="Career"
+  description="Collaborate and explore future opportunities with ASHQUANTIX – Technologies & Consulting."
+>
+  <PageHeader
+    eyebrow="Career & Collaboration"
+    title="Building Practical Technology With Disciplined Engineering"
+    description="Ashquantix values thoughtful engineering, continuous learning, and practical problem-solving across AI, software development, and data analytics."
+  />
+
+  <section class="section-pad bg-white border-b border-slate-200">
+    <div class="container-page">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-5">
+          <SectionHeading
+            eyebrow="Current Opportunities"
+            title="Hiring &amp; Collaboration Status"
+            subtitle="There are currently no published full-time job openings listed on this website."
+          />
+          <p class="text-base text-ink-muted leading-relaxed">
+            As Ashquantix develops its consulting engagements and product roadmap, we welcome connecting with engineers, data practitioners, and product builders interested in future project-based collaborations or upcoming roles as opportunities open.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a
+              href={SITE_CONFIG.linkedInUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary text-sm"
+            >
+              <ServiceIcon name="linkedin" class="w-4 h-4" />
+              <span>Connect on LinkedIn</span>
+            </a>
+            <a
+              href={withBase('/contact/')}
+              class="btn-outline-light text-sm"
+            >
+              <span>Send an Introduction</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-xl bg-surface-alt border border-slate-200 p-6 sm:p-7 space-y-4">
+          <h3 class="text-base font-bold text-ink">What We Value in Collaborators</h3>
+          <ul class="space-y-3 text-sm text-ink-muted">
+            <li class="flex items-start gap-2.5">
+              <ServiceIcon name="check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+              <span>Strong fundamentals in code quality, version control, and clear documentation.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <ServiceIcon name="check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+              <span>Honest, evidence-based thinking when evaluating models, data, and architecture trade-offs.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <ServiceIcon name="check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+              <span>Respect for security, user privacy, and maintainable software design.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <ServiceIcon name="check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+              <span>Curiosity to learn emerging tools without losing sight of practical business outcomes.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-surface-alt">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Technical Domains"
+        title="Areas of Engineering Interest"
+        subtitle="Core technical areas aligned with our consulting services and planned products."
+      />
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {focusDomains.map((domain) => (
+          <article class="card-enterprise p-6">
+            <h3 class="text-base font-bold text-ink">{domain.title}</h3>
+            <p class="mt-2 text-sm text-ink-muted leading-relaxed">
+              {domain.description}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-10 rounded-xl bg-white border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-base font-bold text-ink">Explore Our Engineering Standards</h3>
+          <p class="text-sm text-ink-muted mt-1">
+            Review the {ENGINEERING_PRINCIPLES.length} engineering principles that guide our software development practices.
+          </p>
+        </div>
+        <a
+          href={withBase('/about/#engineering-principles')}
+          class="btn-outline-light text-sm shrink-0"
+        >
+          <span>View Engineering Principles</span>
+          <ServiceIcon name="arrow-right" class="w-4 h-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA
+    heading="Interested in Collaborating With Ashquantix?"
+    description="Reach out via LinkedIn or our contact page to introduce your background and areas of focus."
+  />
+</MainLayout>

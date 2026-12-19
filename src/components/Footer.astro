@@ -1,0 +1,136 @@
+---
+import { PRIMARY_NAV, LEGAL_NAV } from '../data/navigation';
+import { PRODUCTS } from '../data/products';
+import { SERVICES } from '../data/services';
+import { SITE_CONFIG, withBase } from '../data/site';
+import ServiceIcon from './ServiceIcon.astro';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-navy text-slate-300 border-t border-slate-800">
+  <div class="container-page py-14 lg:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4 space-y-4">
+        <a href={withBase('/')} class="inline-block">
+          {SITE_CONFIG.logoPath ? (
+            <img
+              src={withBase(SITE_CONFIG.logoPath)}
+              alt={`${SITE_CONFIG.brandName} Logo`}
+              class="h-9 w-auto"
+            />
+          ) : (
+            <div>
+              <span class="block text-xl font-bold tracking-tight text-white">
+                {SITE_CONFIG.brandName}
+              </span>
+              <span class="block text-xs font-medium tracking-wide text-brand-cyan mt-0.5">
+                {SITE_CONFIG.descriptor}
+              </span>
+            </div>
+          )}
+        </a>
+        <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+          {SITE_CONFIG.shortDescription}
+        </p>
+        <div class="pt-2 space-y-2 text-sm">
+          <a
+            href={SITE_CONFIG.linkedInUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
+          >
+            <ServiceIcon name="linkedin" class="w-4 h-4 text-brand-cyan" />
+            <span>LinkedIn: Mohit Ashok Janbandhu</span>
+          </a>
+          <div class="flex items-center gap-2 text-slate-400">
+            <ServiceIcon name="mail" class="w-4 h-4 text-brand-cyan shrink-0" />
+            {SITE_CONFIG.contactEmail ? (
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                class="hover:text-white transition-colors"
+              >
+                {SITE_CONFIG.contactEmail}
+              </a>
+            ) : (
+              <span>{SITE_CONFIG.contactEmailPlaceholder}</span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">
+          Navigation
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          {PRIMARY_NAV.map((item) => (
+            <li>
+              <a
+                href={withBase(item.href)}
+                class="text-slate-400 hover:text-white transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">
+          Services
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          {SERVICES.map((service) => (
+            <li>
+              <a
+                href={withBase(`/services/#${service.id}`)}
+                class="text-slate-400 hover:text-white transition-colors"
+              >
+                {service.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-white mb-4">
+          Upcoming Products
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          {PRODUCTS.map((product) => (
+            <li>
+              <a
+                href={withBase(`/products/#${product.id}`)}
+                class="text-slate-400 hover:text-white transition-colors inline-flex items-center gap-2"
+              >
+                <span>{product.name}</span>
+                <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 text-brand-cyan border border-slate-700">
+                  {product.status}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+      <p>
+        &copy; {currentYear} {SITE_CONFIG.brandName} &ndash; {SITE_CONFIG.descriptor}. All rights reserved.
+      </p>
+      <div class="flex items-center gap-6">
+        {LEGAL_NAV.map((item) => (
+          <a
+            href={withBase(item.href)}
+            class="hover:text-white transition-colors"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>

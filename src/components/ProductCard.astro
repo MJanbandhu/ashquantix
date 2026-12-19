@@ -1,0 +1,49 @@
+---
+import { getProductStatusBadgeClasses, type ProductItem } from '../data/products';
+import ServiceIcon from './ServiceIcon.astro';
+
+interface Props {
+  product: ProductItem;
+  showEnquiryButton?: boolean;
+}
+
+const { product, showEnquiryButton = true } = Astro.props;
+const badgeClasses = getProductStatusBadgeClasses(product.status);
+---
+
+<article id={product.id} class="card-enterprise p-6 flex flex-col justify-between h-full scroll-mt-24">
+  <div>
+    <div class="flex items-start justify-between gap-3 mb-3">
+      <span class="text-xs font-medium text-ink-muted">
+        {product.category}
+      </span>
+      <span
+        class={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider border shrink-0 ${badgeClasses}`}
+      >
+        {product.status}
+      </span>
+    </div>
+
+    <h3 class="text-xl font-bold text-ink">
+      {product.name}
+    </h3>
+
+    <p class="mt-3 text-sm text-ink-muted leading-relaxed">
+      {product.description}
+    </p>
+  </div>
+
+  {showEnquiryButton && (
+    <div class="mt-6 pt-4 border-t border-slate-100">
+      <a
+        href={product.enquiryUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-outline-light w-full text-sm"
+      >
+        <span>Enquire About This Product</span>
+        <ServiceIcon name="external" class="w-3.5 h-3.5 text-ink-muted" />
+      </a>
+    </div>
+  )}
+</article>

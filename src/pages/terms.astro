@@ -1,0 +1,64 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE_CONFIG, withBase } from '../data/site';
+---
+
+<MainLayout
+  title="Terms of Use"
+  description="Starter Terms of Use template for ASHQUANTIX – Technologies & Consulting. Review and finalise before production launch."
+>
+  <PageHeader
+    eyebrow="Legal Starter Template"
+    title="Terms of Use"
+    description="Editable starter terms governing informational use of the ASHQUANTIX website. Marked sections should be reviewed before formal launch."
+  />
+
+  <section class="section-pad bg-white">
+    <div class="container-page">
+      <div class="max-w-3xl space-y-8 text-sm sm:text-base text-ink-muted leading-relaxed">
+        <div class="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+          <strong>Pre-Launch Review Notice:</strong> These Terms of Use are provided as a basic editable starter document. Governing law, formal entity details, and commercial contracting terms must be reviewed and updated before entering client agreements.
+        </div>
+
+        <section class="space-y-2">
+          <h2 class="text-xl font-bold text-ink">1. Informational Purpose</h2>
+          <p>
+            Content on this website for <strong>{SITE_CONFIG.brandName} &ndash; {SITE_CONFIG.descriptor}</strong> is provided for general informational purposes regarding consulting capabilities, technical projects, and planned software concepts.
+          </p>
+          <p>
+            Nothing on this website constitutes a binding commercial offer, fixed pricing commitment, service-level guarantee, or financial/investment advice. Formal services are governed exclusively by separate written agreements executed between parties.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-xl font-bold text-ink">2. Upcoming Products &amp; Research Concepts</h2>
+          <p>
+            Items listed on the <a href={withBase('/products/')} class="text-brand-blue underline">Products page</a> marked &ldquo;Coming Soon&rdquo; represent planned platforms or exploratory concepts. Features, availability, and timelines remain subject to change without notice.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-xl font-bold text-ink">3. Intellectual Property</h2>
+          <p>
+            Website copy, design layout, and original materials published on this site belong to {SITE_CONFIG.brandName} unless otherwise attributed. You may view and reference content for legitimate evaluation or enquiry purposes, but may not misrepresent affiliation or republish materials as your own.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-xl font-bold text-ink">4. Acceptable Use</h2>
+          <p>
+            Visitors agree not to misuse the website, attempt automated abuse of configured enquiry forms, or interfere with static hosting availability.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-xl font-bold text-ink">5. Limitation of Liability &amp; Governing Law</h2>
+          <p>
+            <strong>[TO BE REVIEWED BEFORE LAUNCH]:</strong> Insert formal legal entity details, jurisdiction, governing law, and official contact email once confirmed.
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+</MainLayout>

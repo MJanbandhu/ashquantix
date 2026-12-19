@@ -1,0 +1,126 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import { SOLUTION_AREAS, TARGET_SEGMENTS } from '../data/solutions';
+import { withBase } from '../data/site';
+---
+
+<MainLayout
+  title="Solutions"
+  description="Practical technology solution approaches across Startup MVP development, MIS reporting, enterprise automation, AI integration, NGO resource allocation, workforce intelligence, and EdTech."
+>
+  <PageHeader
+    eyebrow="Solutions"
+    title="Applied Technology Approaches for Real Business Challenges"
+    description="How Ashquantix combines software engineering, AI, data analytics, and automation to address specific operational needs. Each solution below describes a tailored engineering engagement rather than an off-the-shelf packaged product."
+  />
+
+  <!-- Solution Areas -->
+  <section class="section-pad bg-white border-b border-slate-200">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Solution Blueprints"
+        title="Eight Core Solution Domains"
+        subtitle="Structured problem-to-architecture approaches designed around measurable operational clarity and maintainability."
+      />
+
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {SOLUTION_AREAS.map((solution) => (
+          <article id={solution.id} class="card-enterprise p-6 sm:p-7 flex flex-col justify-between scroll-mt-24">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-brand-blue">
+                  {solution.category}
+                </span>
+                <span class="text-xs text-ink-muted">Custom Engagement</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-ink">{solution.title}</h3>
+
+              <div class="space-y-3 pt-2 border-t border-slate-100">
+                <div>
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Business Problem
+                  </h4>
+                  <p class="mt-1 text-sm text-ink-muted leading-relaxed">
+                    {solution.businessProblem}
+                  </p>
+                </div>
+
+                <div>
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Proposed Technology Approach
+                  </h4>
+                  <p class="mt-1 text-sm text-ink-muted leading-relaxed">
+                    {solution.proposedApproach}
+                  </p>
+                </div>
+
+                <div>
+                  <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Potential Outcome
+                  </h4>
+                  <p class="mt-1 text-sm text-ink leading-relaxed">
+                    {solution.potentialOutcome}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                {solution.relatedServices.map((serviceName) => (
+                  <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-surface-alt text-slate-700 border border-slate-200">
+                    {serviceName}
+                  </span>
+                ))}
+              </div>
+              <a
+                href={withBase(`/contact/?service=${encodeURIComponent(solution.title)}`)}
+                class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue hover:text-brand-blue-dark"
+              >
+                <span>Discuss Approach</span>
+                <ServiceIcon name="arrow-right" class="w-4 h-4" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Target Organisational Segments -->
+  <section class="section-pad bg-surface-alt">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Organisational Fit"
+        title="Target Segments &amp; Possible Use Cases"
+        subtitle="Illustrative scenarios across industries and organisational stages where structured software and AI consulting can help."
+      />
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {TARGET_SEGMENTS.map((segment) => (
+          <article class="card-enterprise p-6">
+            <h3 class="text-lg font-bold text-ink">{segment.title}</h3>
+            <p class="mt-2 text-sm text-ink-muted leading-relaxed">
+              {segment.summary}
+            </p>
+            <ul class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+              {segment.possibleUseCases.map((useCase) => (
+                <li class="flex items-start gap-2 text-sm text-ink-muted">
+                  <ServiceIcon name="check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+                  <span>{useCase}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA />
+</MainLayout>

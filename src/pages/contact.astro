@@ -1,0 +1,424 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import { SERVICES } from '../data/services';
+import { SITE_CONFIG, withBase } from '../data/site';
+
+const isFormConfigured = Boolean(SITE_CONFIG.formEndpoint.trim());
+const serviceOptions = [
+  ...SERVICES.map((s) => s.title),
+  'Upcoming Product Enquiry',
+  'General Consulting / Other',
+];
+---
+
+<MainLayout
+  title="Contact"
+  description="Contact ASHQUANTIX – Technologies & Consulting to discuss your software, AI, data analytics, automation, or consulting requirements."
+>
+  <PageHeader
+    eyebrow="Contact"
+    title="Let's Build Something Intelligent Together."
+    description="Tell us about your project, business challenge or technology requirements."
+  />
+
+  <section class="section-pad bg-white">
+    <div class="container-page">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Contact Form -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs">
+            <h2 class="text-xl font-bold text-ink">Project Enquiry Form</h2>
+            <p class="mt-1.5 text-sm text-ink-muted">
+              Fields marked with <span class="text-red-600 font-semibold">*</span> are required.
+            </p>
+
+            {!isFormConfigured && (
+              <div
+                class="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"
+                role="note"
+              >
+                <p class="font-semibold">Form Endpoint Configuration Pending</p>
+                <p class="mt-1 text-amber-800 leading-relaxed">
+                  Because this website is statically hosted on GitHub Pages without a backend server, form delivery requires configuring an external form endpoint in <code class="px-1 py-0.5 rounded bg-amber-100 text-xs">src/data/site.ts</code>. Validation works locally, and you can connect directly via{' '}
+                  <a
+                    href={SITE_CONFIG.linkedInUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline font-semibold hover:text-amber-950"
+                  >
+                    LinkedIn
+                  </a>{' '}
+                  in the meantime.
+                </p>
+              </div>
+            )}
+
+            <form
+              id="contact-enquiry-form"
+              class="mt-6 space-y-5"
+              data-form-endpoint={SITE_CONFIG.formEndpoint}
+              novalidate
+            >
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="fullName" class="block text-sm font-medium text-ink mb-1.5">
+                    Full Name <span class="text-red-600" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="fullName"
+                    name="fullName"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    placeholder="Enter your full name"
+                    class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+                  />
+                  <p id="fullName-error" class="mt-1 text-xs text-red-600 hidden" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="workEmail" class="block text-sm font-medium text-ink mb-1.5">
+                    Work Email <span class="text-red-600" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="workEmail"
+                    name="workEmail"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="name@company.com"
+                    class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+                  />
+                  <p id="workEmail-error" class="mt-1 text-xs text-red-600 hidden" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="company" class="block text-sm font-medium text-ink mb-1.5">
+                    Company / Organisation
+                  </label>
+                  <input
+                    id="company"
+                    name="company"
+                    type="text"
+                    autocomplete="organization"
+                    placeholder="Organisation name (optional)"
+                    class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="budget" class="block text-sm font-medium text-ink mb-1.5">
+                    Project Budget <span class="text-xs font-normal text-ink-muted">(optional)</span>
+                  </label>
+                  <select
+                    id="budget"
+                    name="budget"
+                    class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-ink bg-white focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+                  >
+                    <option value="">Prefer to discuss / Not sure yet</option>
+                    <option value="Small / Discovery Scope">Small / Discovery Scope</option>
+                    <option value="MVP / Mid-Sized Project">MVP / Mid-Sized Project</option>
+                    <option value="Full Implementation / Ongoing">Full Implementation / Ongoing</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="service" class="block text-sm font-medium text-ink mb-1.5">
+                  Service Interested In <span class="text-red-600" aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="service"
+                  name="service"
+                  required
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-ink bg-white focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+                >
+                  <option value="">Select a service or topic</option>
+                  {serviceOptions.map((option) => (
+                    <option value={option}>{option}</option>
+                  ))}
+                </select>
+                <p id="service-error" class="mt-1 text-xs text-red-600 hidden" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="description" class="block text-sm font-medium text-ink mb-1.5">
+                  Project Description <span class="text-red-600" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="description"
+                  name="description"
+                  rows="5"
+                  required
+                  placeholder="Describe your business challenge, goals, timeline, or technical requirements..."
+                  class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 focus:outline-none"
+                ></textarea>
+                <p id="description-error" class="mt-1 text-xs text-red-600 hidden" role="alert"></p>
+              </div>
+
+              <p class="text-xs text-ink-muted leading-relaxed">
+                By submitting this form, you acknowledge that any information provided will be used solely to respond to your enquiry in accordance with our{' '}
+                <a href={withBase('/privacy/')} class="text-brand-blue underline hover:text-brand-blue-dark">
+                  Privacy Policy
+                </a>. Please do not include sensitive credentials or confidential personal data.
+              </p>
+
+              <div id="form-feedback" class="hidden rounded-lg p-4 text-sm" role="status" aria-live="polite"></div>
+
+              <div class="pt-1">
+                <button
+                  id="submit-enquiry-btn"
+                  type="submit"
+                  class="btn-primary w-full sm:w-auto px-6 py-3"
+                >
+                  <span>Submit Project Enquiry</span>
+                  <ServiceIcon name="arrow-right" class="w-4 h-4" />
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Direct Contact Info -->
+        <aside class="lg:col-span-5 space-y-6">
+          <div class="rounded-2xl border border-slate-200 bg-surface-alt p-6 sm:p-8 space-y-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-brand-blue">
+                Direct Channels
+              </p>
+              <h2 class="mt-1.5 text-xl font-bold text-ink">
+                Connect With Ashquantix
+              </h2>
+              <p class="mt-2 text-sm text-ink-muted leading-relaxed">
+                Prefer a direct message? Reach out via LinkedIn to start a conversation about consulting, custom software, or AI initiatives.
+              </p>
+            </div>
+
+            <div class="space-y-4 pt-2 border-t border-slate-200">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 text-brand-blue flex items-center justify-center shrink-0">
+                  <ServiceIcon name="linkedin" class="w-4 h-4" />
+                </div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    LinkedIn
+                  </p>
+                  <a
+                    href={SITE_CONFIG.linkedInUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-0.5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue hover:text-brand-blue-dark"
+                  >
+                    <span>linkedin.com/in/mohitjanbandhu</span>
+                    <ServiceIcon name="external" class="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 text-brand-blue flex items-center justify-center shrink-0">
+                  <ServiceIcon name="mail" class="w-4 h-4" />
+                </div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Company Email
+                  </p>
+                  {SITE_CONFIG.contactEmail ? (
+                    <a
+                      href={`mailto:${SITE_CONFIG.contactEmail}`}
+                      class="mt-0.5 text-sm font-semibold text-brand-blue hover:text-brand-blue-dark"
+                    >
+                      {SITE_CONFIG.contactEmail}
+                    </a>
+                  ) : (
+                    <p class="mt-0.5 text-sm text-ink-muted">
+                      {SITE_CONFIG.contactEmailPlaceholder}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+            <h3 class="text-base font-bold text-ink">Helpful Details to Share</h3>
+            <ul class="mt-3 space-y-2.5 text-sm text-ink-muted">
+              <li class="flex items-start gap-2">
+                <ServiceIcon name="check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+                <span>The core business problem or workflow you want to improve.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <ServiceIcon name="check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+                <span>Existing tools, data sources, or systems involved.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <ServiceIcon name="check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+                <span>Your expected timeline or whether you are starting with discovery.</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  const form = document.getElementById('contact-enquiry-form') as HTMLFormElement | null;
+  const feedbackEl = document.getElementById('form-feedback') as HTMLDivElement | null;
+  const submitBtn = document.getElementById('submit-enquiry-btn') as HTMLButtonElement | null;
+  const serviceSelect = document.getElementById('service') as HTMLSelectElement | null;
+
+  // Pre-select service when linked from Services or Solutions pages
+  const params = new URLSearchParams(window.location.search);
+  const preselected = params.get('service');
+  if (preselected && serviceSelect) {
+    const matched = Array.from(serviceSelect.options).find(
+      (opt) => opt.value.toLowerCase() === preselected.toLowerCase()
+    );
+    if (matched) {
+      serviceSelect.value = matched.value;
+    }
+  }
+
+  function setFieldError(fieldId: string, message: string) {
+    const input = document.getElementById(fieldId);
+    const errorEl = document.getElementById(`${fieldId}-error`);
+    if (!input || !errorEl) return;
+
+    if (message) {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', `${fieldId}-error`);
+      input.classList.add('border-red-500');
+      errorEl.textContent = message;
+      errorEl.classList.remove('hidden');
+    } else {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+      input.classList.remove('border-red-500');
+      errorEl.textContent = '';
+      errorEl.classList.add('hidden');
+    }
+  }
+
+  function showFeedback(type: 'success' | 'error' | 'info', message: string) {
+    if (!feedbackEl) return;
+    feedbackEl.className = 'rounded-lg p-4 text-sm border';
+    if (type === 'success') {
+      feedbackEl.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+    } else if (type === 'error') {
+      feedbackEl.classList.add('bg-red-50', 'border-red-200', 'text-red-900');
+    } else {
+      feedbackEl.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+    }
+    feedbackEl.textContent = message;
+    feedbackEl.classList.remove('hidden');
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form) return;
+
+    const fullName = (document.getElementById('fullName') as HTMLInputElement).value.trim();
+    const workEmail = (document.getElementById('workEmail') as HTMLInputElement).value.trim();
+    const company = (document.getElementById('company') as HTMLInputElement).value.trim();
+    const service = (document.getElementById('service') as HTMLSelectElement).value.trim();
+    const budget = (document.getElementById('budget') as HTMLSelectElement).value.trim();
+    const description = (document.getElementById('description') as HTMLTextAreaElement).value.trim();
+
+    let hasErrors = false;
+
+    if (!fullName) {
+      setFieldError('fullName', 'Please enter your full name.');
+      hasErrors = true;
+    } else {
+      setFieldError('fullName', '');
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!workEmail) {
+      setFieldError('workEmail', 'Please enter your work email address.');
+      hasErrors = true;
+    } else if (!emailRegex.test(workEmail)) {
+      setFieldError('workEmail', 'Please enter a valid email address.');
+      hasErrors = true;
+    } else {
+      setFieldError('workEmail', '');
+    }
+
+    if (!service) {
+      setFieldError('service', 'Please select a service or topic.');
+      hasErrors = true;
+    } else {
+      setFieldError('service', '');
+    }
+
+    if (!description || description.length < 15) {
+      setFieldError('description', 'Please provide at least 15 characters describing your requirements.');
+      hasErrors = true;
+    } else {
+      setFieldError('description', '');
+    }
+
+    if (hasErrors) {
+      showFeedback('error', 'Please review the highlighted fields before submitting.');
+      return;
+    }
+
+    const endpoint = form.dataset.formEndpoint?.trim() || '';
+    if (!endpoint) {
+      showFeedback(
+        'info',
+        'Validation passed, but this form is not yet connected to a live delivery endpoint (static GitHub Pages hosting). Please configure `formEndpoint` in `src/data/site.ts` or contact Mohit Ashok Janbandhu directly via LinkedIn.'
+      );
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+    }
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          fullName,
+          workEmail,
+          company,
+          service,
+          budget,
+          description,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+      }
+
+      form.reset();
+      showFeedback(
+        'success',
+        'Thank you for your enquiry. Your message has been submitted and will be reviewed shortly.'
+      );
+    } catch {
+      showFeedback(
+        'error',
+        'Unable to send your enquiry right now. Please try again later or reach out directly via LinkedIn.'
+      );
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+      }
+    }
+  });
+</script>

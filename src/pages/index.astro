@@ -1,0 +1,308 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import { SERVICES } from '../data/services';
+import { TARGET_SEGMENTS } from '../data/solutions';
+import { PROJECTS } from '../data/projects';
+import { PRODUCTS } from '../data/products';
+import {
+  ENGINEERING_PRINCIPLES,
+  FOUNDER_PROFILE,
+  SITE_CONFIG,
+  withBase,
+} from '../data/site';
+
+const featuredProjects = PROJECTS.filter((project) => project.featured);
+---
+
+<MainLayout
+  title={`${SITE_CONFIG.brandName} – ${SITE_CONFIG.descriptor}`}
+  description="Ashquantix is a technology and consulting company building intelligent software, AI/ML solutions, data analytics, business automation, and cloud engineering systems."
+>
+  <!-- 1. Hero Section -->
+  <Hero />
+
+  <!-- 2. Company Introduction -->
+  <section class="section-pad bg-white border-b border-slate-200">
+    <div class="container-page">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="lg:col-span-7">
+          <SectionHeading
+            eyebrow="About Ashquantix"
+            title="Technology That Moves Businesses Forward"
+            subtitle="Ashquantix combines artificial intelligence, software engineering, data analytics, workflow automation, and cloud technologies to address practical business challenges."
+          />
+          <p class="mt-5 text-base text-ink-muted leading-relaxed">
+            {SITE_CONFIG.shortDescription} {SITE_CONFIG.extendedDescription}
+          </p>
+          <div class="mt-6">
+            <a
+              href={withBase('/about/')}
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue hover:text-brand-blue-dark"
+            >
+              <span>Learn More About Us</span>
+              <ServiceIcon name="arrow-right" class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-1 gap-4">
+          <div class="rounded-xl bg-surface-alt border border-slate-200 p-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-brand-blue">
+              Brand Vision
+            </p>
+            <p class="mt-2 text-sm text-ink leading-relaxed">
+              {SITE_CONFIG.vision}
+            </p>
+          </div>
+          <div class="rounded-xl bg-surface-alt border border-slate-200 p-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-brand-blue">
+              Brand Mission
+            </p>
+            <p class="mt-2 text-sm text-ink leading-relaxed">
+              {SITE_CONFIG.mission}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Services Overview -->
+  <section class="section-pad bg-surface-alt border-b border-slate-200">
+    <div class="container-page">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <SectionHeading
+          eyebrow="Services"
+          title="Engineering & Consulting Capabilities"
+          subtitle="Structured software, AI, analytics, and cloud services designed around real operational requirements."
+        />
+        <a
+          href={withBase('/services/')}
+          class="btn-outline-light shrink-0 text-sm"
+        >
+          <span>Explore All Services</span>
+          <ServiceIcon name="arrow-right" class="w-4 h-4" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {SERVICES.map((service) => (
+          <ServiceCard service={service} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Solutions Overview -->
+  <section class="section-pad bg-white border-b border-slate-200">
+    <div class="container-page">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <SectionHeading
+          eyebrow="Who We Can Support"
+          title="Solutions Tailored to Organisational Contexts"
+          subtitle="Illustrative ways our engineering and AI consulting capabilities can support different types of organisations."
+        />
+        <a
+          href={withBase('/solutions/')}
+          class="btn-outline-light shrink-0 text-sm"
+        >
+          <span>Explore Solutions</span>
+          <ServiceIcon name="arrow-right" class="w-4 h-4" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {TARGET_SEGMENTS.map((segment) => (
+          <article class="card-enterprise p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-ink">{segment.title}</h3>
+              <p class="mt-2 text-sm text-ink-muted leading-relaxed">
+                {segment.summary}
+              </p>
+              <div class="mt-4 pt-4 border-t border-slate-100">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                  Potential Use Cases
+                </p>
+                <ul class="space-y-1.5">
+                  {segment.possibleUseCases.map((useCase) => (
+                    <li class="flex items-start gap-2 text-sm text-ink-muted">
+                      <ServiceIcon name="check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+                      <span>{useCase}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Featured Projects -->
+  <section class="section-pad bg-surface-alt border-b border-slate-200">
+    <div class="container-page">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <SectionHeading
+          eyebrow="Featured Work"
+          title="Selected Technical Projects & Initiatives"
+          subtitle="Focused technical work across workforce intelligence, market time-series research, multi-agent AI, and analytical software."
+        />
+        <a
+          href={withBase('/projects/')}
+          class="btn-outline-light shrink-0 text-sm"
+        >
+          <span>View All Projects</span>
+          <ServiceIcon name="arrow-right" class="w-4 h-4" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {featuredProjects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Upcoming Products -->
+  <section class="section-pad bg-white border-b border-slate-200">
+    <div class="container-page">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <SectionHeading
+          eyebrow="Product Roadmap"
+          title="Upcoming Software & AI Products"
+          subtitle="Six planned platforms currently in design and development. None of these products are publicly launched or commercially available yet."
+        />
+        <a
+          href={withBase('/products/')}
+          class="btn-outline-light shrink-0 text-sm"
+        >
+          <span>View Product Roadmap</span>
+          <ServiceIcon name="arrow-right" class="w-4 h-4" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {PRODUCTS.map((product) => (
+          <ProductCard product={product} showEnquiryButton={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Engineering Principles -->
+  <section class="section-pad bg-surface-alt border-b border-slate-200">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Engineering Standards"
+        title="Ten Engineering Principles"
+        subtitle="Core engineering principles and development practices that guide how we design, review, test, and operate software systems."
+      />
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {ENGINEERING_PRINCIPLES.map((principle) => (
+          <div class="rounded-xl bg-white border border-slate-200 p-5 flex flex-col">
+            <span class="text-xs font-bold tracking-wider text-brand-blue">
+              {principle.number}
+            </span>
+            <h3 class="mt-2 text-sm font-bold text-ink">
+              {principle.title}
+            </h3>
+            <p class="mt-2 text-xs text-ink-muted leading-relaxed">
+              {principle.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Founder Introduction -->
+  <section class="section-pad bg-white">
+    <div class="container-page">
+      <div class="rounded-2xl border border-slate-200 bg-surface-alt p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-4 flex flex-col items-start">
+            {SITE_CONFIG.founderPhotoPath ? (
+              <img
+                src={withBase(SITE_CONFIG.founderPhotoPath)}
+                alt={FOUNDER_PROFILE.name}
+                loading="lazy"
+                class="w-40 h-40 rounded-xl object-cover border border-slate-200"
+              />
+            ) : (
+              <div
+                class="w-32 h-32 rounded-xl bg-navy text-white flex flex-col items-center justify-center border border-slate-700"
+                aria-label="Founder profile initials placeholder"
+              >
+                <span class="text-3xl font-bold tracking-tight">MAJ</span>
+                <span class="text-[10px] uppercase tracking-widest text-brand-cyan mt-1">Founder</span>
+              </div>
+            )}
+            <div class="mt-5">
+              <p class="text-xs font-semibold uppercase tracking-widest text-brand-blue">
+                {FOUNDER_PROFILE.role}
+              </p>
+              <h2 class="mt-1 text-2xl font-bold text-ink">
+                {FOUNDER_PROFILE.name}
+              </h2>
+            </div>
+            <div class="mt-4">
+              <a
+                href={FOUNDER_PROFILE.linkedInUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:text-brand-blue-dark"
+              >
+                <ServiceIcon name="linkedin" class="w-4 h-4" />
+                <span>Connect on LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 space-y-5">
+            <p class="text-base text-ink leading-relaxed">
+              {FOUNDER_PROFILE.shortBio}
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {FOUNDER_PROFILE.credentials.map((credential) => (
+                <div class="rounded-lg bg-white border border-slate-200 px-4 py-3 text-sm font-semibold text-ink">
+                  {credential}
+                </div>
+              ))}
+            </div>
+
+            <ul class="space-y-2">
+              {FOUNDER_PROFILE.backgroundPoints.map((point) => (
+                <li class="flex items-start gap-2.5 text-sm text-ink-muted">
+                  <ServiceIcon name="check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              {FOUNDER_PROFILE.technicalFocus.map((skill) => (
+                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-white text-slate-700 border border-slate-200">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Contact CTA -->
+  <ContactCTA />
+</MainLayout>

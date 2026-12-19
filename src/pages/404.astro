@@ -1,0 +1,33 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { withBase } from '../data/site';
+---
+
+<MainLayout
+  title="Page Not Found"
+  description="The requested page could not be found on the ASHQUANTIX website."
+>
+  <section class="section-pad bg-white">
+    <div class="container-page">
+      <div class="max-w-xl mx-auto text-center space-y-5 py-10">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-blue">
+          404 &ndash; Page Not Found
+        </p>
+        <h1 class="text-3xl sm:text-4xl font-bold text-ink">
+          We couldn&apos;t find that page.
+        </h1>
+        <p class="text-base text-ink-muted leading-relaxed">
+          The page you requested may have moved or does not exist. Use the links below to return to the homepage or explore our services.
+        </p>
+        <div class="pt-3 flex flex-wrap items-center justify-center gap-4">
+          <a href={withBase('/')} class="btn-primary text-sm">
+            Return Home
+          </a>
+          <a href={withBase('/services/')} class="btn-outline-light text-sm">
+            Explore Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

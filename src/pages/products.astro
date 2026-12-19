@@ -1,0 +1,42 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { PRODUCTS } from '../data/products';
+---
+
+<MainLayout
+  title="Products"
+  description="Upcoming software and AI products from ASHQUANTIX: ResAlloc, CipherDeepSense, AI Exam System, Cyberithm, DisCov, and Softest."
+>
+  <PageHeader
+    eyebrow="Product Roadmap"
+    title="Upcoming Software & AI Products"
+    description="Ashquantix is designing six focused software and AI platforms. All products listed below are currently under planning or development and are not yet publicly launched or commercially available."
+  />
+
+  <section class="section-pad bg-white">
+    <div class="container-page">
+      <div class="rounded-xl bg-surface-alt border border-slate-200 p-5 mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="text-sm text-ink-muted leading-relaxed">
+          <strong class="text-ink">Development Notice:</strong> Product status indicators reflect current availability. None of these platforms currently offer public sign-ups, downloads, or commercial pricing.
+        </div>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-cyan-50 text-cyan-800 border border-cyan-200 shrink-0">
+          Pre-Release Roadmap
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {PRODUCTS.map((product) => (
+          <ProductCard product={product} showEnquiryButton={true} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA
+    heading="Interested in Early Updates or Custom Builds?"
+    description="Reach out if you would like to discuss any of these concepts or explore a tailored solution for your organisation."
+  />
+</MainLayout>

@@ -1,0 +1,42 @@
+---
+import { withBase } from '../data/site';
+import ServiceIcon from './ServiceIcon.astro';
+
+interface Props {
+  heading?: string;
+  description?: string;
+  buttonText?: string;
+  buttonHref?: string;
+}
+
+const {
+  heading = "Have a Business Challenge? Let's Build the Solution.",
+  description = 'Share your operational goals, technical requirements, or AI integration questions to explore a practical engineering approach.',
+  buttonText = 'Start a Conversation',
+  buttonHref = '/contact/',
+} = Astro.props;
+---
+
+<section class="section-pad bg-surface-alt border-t border-slate-200">
+  <div class="container-page">
+    <div class="rounded-2xl bg-navy text-white px-6 py-10 sm:px-10 sm:py-12 lg:px-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 border border-slate-800">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-cyan mb-2">
+          Work With Ashquantix
+        </p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          {heading}
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+          {description}
+        </p>
+      </div>
+      <div class="shrink-0">
+        <a href={withBase(buttonHref)} class="btn-primary px-6 py-3 text-base">
+          <span>{buttonText}</span>
+          <ServiceIcon name="arrow-right" class="w-4 h-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

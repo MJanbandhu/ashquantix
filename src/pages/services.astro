@@ -1,0 +1,144 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import { SERVICES } from '../data/services';
+import { withBase } from '../data/site';
+---
+
+<MainLayout
+  title="Services"
+  description="Explore ASHQUANTIX services across AI & ML, Agentic & Generative AI, Data Analytics & BI, Web & Software Development, Workflow Automation, Cloud Engineering, Enterprise Solutions, and IT Consulting."
+>
+  <PageHeader
+    eyebrow="Services"
+    title="Technology & Consulting Services"
+    description="End-to-end engineering, data intelligence, automation, and advisory services structured around practical business needs. Project scope and deliverables are tailored to each engagement."
+  />
+
+  <!-- Quick Service Index -->
+  <section class="bg-surface-alt border-b border-slate-200 py-6">
+    <div class="container-page">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-2">
+          Jump to:
+        </span>
+        {SERVICES.map((service) => (
+          <a
+            href={`#${service.id}`}
+            class="px-3 py-1.5 rounded-md text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:border-brand-blue hover:text-brand-blue transition-colors"
+          >
+            {service.code}. {service.title}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Service Sections -->
+  <section class="section-pad bg-white">
+    <div class="container-page space-y-12">
+      {SERVICES.map((service, index) => (
+        <article
+          id={service.id}
+          class={`rounded-2xl border border-slate-200 p-6 sm:p-8 lg:p-10 scroll-mt-24 ${
+            index % 2 === 0 ? 'bg-white' : 'bg-surface-alt'
+          }`}
+        >
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 pb-6 border-b border-slate-200">
+            <div class="flex items-start gap-4 max-w-3xl">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 text-brand-blue flex items-center justify-center shrink-0">
+                <ServiceIcon name={service.icon} class="w-6 h-6" />
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-brand-blue">
+                  Service {service.code}
+                </p>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-ink">
+                  {service.title}
+                </h2>
+                <p class="mt-3 text-base text-ink-muted leading-relaxed">
+                  {service.whatItIs}
+                </p>
+              </div>
+            </div>
+
+            <div class="shrink-0">
+              <a
+                href={withBase(`/contact/?service=${encodeURIComponent(service.title)}`)}
+                class="btn-primary text-sm"
+              >
+                <span>Discuss {service.title}</span>
+                <ServiceIcon name="arrow-right" class="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-ink mb-3">
+                Core Capabilities
+              </h3>
+              <ul class="space-y-2">
+                {service.capabilities.map((cap) => (
+                  <li class="flex items-start gap-2 text-sm text-ink-muted">
+                    <ServiceIcon name="check" class="w-4 h-4 text-brand-blue shrink-0 mt-0.5" />
+                    <span>{cap}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-ink mb-3">
+                Problems Addressed
+              </h3>
+              <ul class="space-y-2">
+                {service.problemsAddressed.map((problem) => (
+                  <li class="flex items-start gap-2 text-sm text-ink-muted">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan shrink-0 mt-2" aria-hidden="true"></span>
+                    <span>{problem}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-ink mb-3">
+                Typical Use Cases
+              </h3>
+              <ul class="space-y-2">
+                {service.useCases.map((useCase) => (
+                  <li class="flex items-start gap-2 text-sm text-ink-muted">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-blue shrink-0 mt-2" aria-hidden="true"></span>
+                    <span>{useCase}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-ink mb-3">
+                Potential Deliverables
+              </h3>
+              <ul class="space-y-2">
+                {service.deliverables.map((deliverable) => (
+                  <li class="flex items-start gap-2 text-sm text-ink-muted">
+                    <ServiceIcon name="check" class="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+                    <span>{deliverable}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <ContactCTA
+    heading="Need Help Scoping the Right Service?"
+    description="Share your operational challenge or technical goals and we will outline a realistic engineering plan."
+  />
+</MainLayout>
